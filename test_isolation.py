@@ -18,7 +18,7 @@ for folder, sources, title in [('chapters', old, '晚班地图师'), ('tonglu/ch
         assert f'{title} · 章节目录' in output
         nav = re.search(r'<nav class="chapter-nav".*?</nav>', output).group()
         assert all(h.startswith('/'+folder+'/') for h in re.findall(r'href="([^"]+)"',nav))
-        assert '2026年' in output
+        assert re.search(r'20\d{2}年\d{2}月\d{2}日', output)
     index=(ROOT/'docs'/folder/'index.html').read_text()
     assert len(re.findall('<li>',index)) == len(sources)
 assert '已更新 '+str(len(old))+' 章' in (ROOT/'docs/index.html').read_text()
